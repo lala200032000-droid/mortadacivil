@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة المهندس المدني | Civil Engineering Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #f7f5f0;
+      --bg-card: #ffffff;
+      --text-main: #1f2428;
+      --text-muted: #57606a;
+      --accent: #2c3539;
+      --border-color: #e2dfd7;
+      --font-family: 'Cairo', sans-serif;
+    }
+    body[data-theme="dark"] {
+      --bg-main: #121417;
+      --bg-card: #1b1f24;
+      --text-main: #f0f2f5;
+      --text-muted: #9aa4b2;
+      --accent: #e5e7eb;
+      --border-color: #2d333b;
+    }
+    body[data-theme="slate"] {
+      --bg-main: #eceff1;
+      --bg-card: #ffffff;
+      --text-main: #263238;
+      --text-muted: #546e7a;
+      --accent: #37474f;
+      --border-color: #cfd8dc;
+    }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--bg-main);
+    }
+    .input-field {
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      width: 100%;
+      outline: none;
+    }
+    .tab-btn {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+    }
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: var(--bg-main);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body data-theme="light" class="min-h-screen flex flex-col">
+
+  <header class="border-b" style="border-color: var(--border-color); background-color: var(--bg-card);">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-extrabold">بوابة المهندس المدني</h1>
+        <p class="text-xs mt-0.5" style="color: var(--text-muted);">نسخة الرفع المباشر — جاهزة للتطوير</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openModal('settingsModal')" class="px-3 py-2 text-xs font-bold rounded-lg border" style="border-color: var(--border-color);">🎨 المظهر والخطوط</button>
+        <button onclick="openModal('addPortalModal')" class="btn-primary px-3 py-2 text-xs font-bold rounded-lg">+ إضافة بوابة</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1">
+    <div id="portalNav" class="flex flex-wrap gap-2 mb-6">
+      <button onclick="switchTab('structural')" id="tab-structural" class="tab-btn active px-4 py-2.5 rounded-xl text-sm font-bold">🏗️ 1. الكميات الإنشائية</button>
+      <button onclick="switchTab('architectural')" id="tab-architectural" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold">🧱 2. الكميات المعمارية</button>
+      <button onclick="switchTab('ai')" id="tab-ai" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold">🤖 3. الذكاء الاصطناعي (قريباً)</button>
+    </div>
+
+    <!-- Portal 1: Structural -->
+    <section id="sec-structural" class="tab-section space-y-5">
+      <div class="card p-5">
+        <h2 class="text-lg font-bold mb-4">حساب الكميات الإنشائية (أسس، صبة، سبيس، حديد تقريبي)</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">الطول (م)</label>
+            <input type="number" id="sL" value="10" step="0.1" class="input-field" oninput="calcStructural()">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">العرض (م)</label>
+            <input type="number" id="sW" value="8" step="0.1" class="input-field" oninput="calcStructural()">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">السمك / العمق (سم)</label>
+            <input type="number" id="sT" value="20" step="1" class="input-field" oninput="calcStructural()">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">نسبة الحدل للسبيس (%)</label>
+            <input type="number" id="sComp" value="20" step="1" class="input-field" oninput="calcStructural()">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t" style="border-color: var(--border-color);">
+          <div class="card p-4">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">حجم الخرسانة / الصب</div>
+            <div id="sVol" class="text-2xl font-extrabold mt-1">16.00 م³</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">سبيس (مع الحدل)</div>
+            <div id="sSubbase" class="text-2xl font-extrabold mt-1">19.20 م³</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">تقدير حديد التسليح (100 كغم/م³)</div>
+            <div id="sSteel" class="text-2xl font-extrabold mt-1">1,600 كغم</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal 2: Architectural -->
+    <section id="sec-architectural" class="tab-section hidden space-y-5">
+      <div class="card p-5">
+        <h2 class="text-lg font-bold mb-4">حساب الكميات المعمارية والتشطيبات (غرفة / فضاء)</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">الطول (م)</label>
+            <input type="number" id="qL" value="5" step="0.1" class="input-field" oninput="calcArch()">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">العرض (م)</label>
+            <input type="number" id="qW" value="4" step="0.1" class="input-field" oninput="calcArch()">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">الارتفاع (م)</label>
+            <input type="number" id="qH" value="3" step="0.1" class="input-field" oninput="calcArch()">
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-muted);">خصم الفتحات (م²)</label>
+            <input type="number" id="qOp" value="3.5" step="0.1" class="input-field" oninput="calcArch()">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t" style="border-color: var(--border-color);">
+          <div class="card p-4">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">طابوق عراقي (مع 5% هالك)</div>
+            <div id="qBricks" class="text-xl font-extrabold mt-1">0</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">سمنت (أكياس تقريبي)</div>
+            <div id="qCement" class="text-xl font-extrabold mt-1">0</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">جص (أكياس تقريبي)</div>
+            <div id="qGypsum" class="text-xl font-extrabold mt-1">0</div>
+          </div>
+          <div class="card p-4">
+            <div class="text-xs font-bold" style="color: var(--text-muted);">رمل (م³ تقريبي)</div>
+            <div id="qSand" class="text-xl font-extrabold mt-1">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal 3: AI Placeholder -->
+    <section id="sec-ai" class="tab-section hidden">
+      <div class="card p-5 space-y-3">
+        <h2 class="text-lg font-bold">بوابة الذكاء الاصطناعي والشروحات الهندسية</h2>
+        <p class="text-sm" style="color: var(--text-muted);">الرابط جاهز الآن. بالخطوة الجاية نربط هاي البوابة بمفتاح Gemini حتى تسأل عن الفروقات الهندسية (الخبط الموقعي، المركزي، اليدوي) وتجيك الإجابة مباشرة.</p>
+      </div>
+    </section>
+
+    <!-- Custom Portal View -->
+    <section id="sec-custom" class="tab-section hidden">
+      <div class="card p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="customTitle" class="text-lg font-bold"></h2>
+          <button onclick="deleteCustom()" class="text-xs text-red-500 font-bold">حذف</button>
+        </div>
+        <div id="customBody" class="text-sm whitespace-pre-wrap leading-relaxed"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="card w-full max-w-md p-5 space-y-4">
+      <h3 class="text-lg font-bold">المظهر والخطوط</h3>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="setTheme('light')" class="p-2 text-xs font-bold rounded-lg border" style="background:#f7f5f0; color:#1f2428;">أوف وايت</button>
+        <button onclick="setTheme('slate')" class="p-2 text-xs font-bold rounded-lg border" style="background:#eceff1; color:#263238;">رصاصي</button>
+        <button onclick="setTheme('dark')" class="p-2 text-xs font-bold rounded-lg border" style="background:#121417; color:#f0f2f5;">أسود مطفي</button>
+      </div>
+      <select id="fontSelect" class="input-field" onchange="setFont(this.value)">
+        <option value="'Cairo', sans-serif">Cairo</option>
+        <option value="'Tajawal', sans-serif">Tajawal</option>
+        <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Sans Arabic</option>
+        <option value="'Almarai', sans-serif">Almarai</option>
+      </select>
+      <div class="flex justify-end">
+        <button onclick="closeModal('settingsModal')" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Portal Modal -->
+  <div id="addPortalModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="card w-full max-w-md p-5 space-y-4">
+      <h3 class="text-lg font-bold">إضافة بوابة جديدة</h3>
+      <input type="text" id="newTitle" class="input-field" placeholder="اسم البوابة (مثلاً: أعمال المساحة)">
+      <textarea id="newBody" rows="4" class="input-field" placeholder="ملاحظات أو معادلات..."></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('addPortalModal')" class="px-4 py-2 rounded-lg text-xs font-bold border" style="border-color: var(--border-color);">إلغاء</button>
+        <button onclick="addCustom()" class="btn-primary px-4 py-2 rounded-lg text-xs font-bold">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let portals = JSON.parse(localStorage.getItem('civ_portals_v1') || '[]');
+    let activeCustomId = null;
+
+    const savedTheme = localStorage.getItem('civ_theme') || 'light';
+    const savedFont = localStorage.getItem('civ_font') || "'Cairo', sans-serif";
+    document.body.setAttribute('data-theme', savedTheme);
+    document.documentElement.style.setProperty('--font-family', savedFont);
+    document.getElementById('fontSelect').value = savedFont;
+
+    function setTheme(t) {
+      document.body.setAttribute('data-theme', t);
+      localStorage.setItem('civ_theme', t);
+    }
+    function setFont(f) {
+      document.documentElement.style.setProperty('--font-family', f);
+      localStorage.setItem('civ_font', f);
+    }
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('sec-' + tab).classList.remove('hidden');
+      const b = document.getElementById('tab-' + tab);
+      if (b) b.classList.add('active');
+    }
+    function renderPortals() {
+      const nav = document.getElementById('portalNav');
+      nav.querySelectorAll('.custom-btn').forEach(e => e.remove());
+      portals.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn custom-btn px-4 py-2.5 rounded-xl text-sm font-bold';
+        btn.innerText = '📌 ' + p.title;
+        btn.onclick = () => {
+          document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('sec-custom').classList.remove('hidden');
+          document.getElementById('customTitle').innerText = p.title;
+          document.getElementById('customBody').innerText = p.body;
+          activeCustomId = p.id;
+        };
+        nav.appendChild(btn);
+      });
+    }
+    function addCustom() {
+      const title = document.getElementById('newTitle').value.trim();
+      const body = document.getElementById('newBody').value.trim();
+      if (!title) return;
+      portals.push({ id: Date.now(), title, body });
+      localStorage.setItem('civ_portals_v1', JSON.stringify(portals));
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newBody').value = '';
+      renderPortals();
+      closeModal('addPortalModal');
+    }
+    function deleteCustom() {
+      portals = portals.filter(p => p.id !== activeCustomId);
+      localStorage.setItem('civ_portals_v1', JSON.stringify(portals));
+      renderPortals();
+      switchTab('structural');
+    }
+    function calcStructural() {
+      const L = parseFloat(document.getElementById('sL').value) || 0;
+      const W = parseFloat(document.getElementById('sW').value) || 0;
+      const T = (parseFloat(document.getElementById('sT').value) || 0) / 100;
+      const comp = 1 + (parseFloat(document.getElementById('sComp').value) || 0) / 100;
+      const vol = L * W * T;
+      document.getElementById('sVol').innerText = vol.toFixed(2) + ' م³';
+      document.getElementById('sSubbase').innerText = (vol * comp).toFixed(2) + ' م³';
+      document.getElementById('sSteel').innerText = Math.round(vol * 100).toLocaleString() + ' كغم';
+    }
+    function calcArch() {
+      const L = parseFloat(document.getElementById('qL').value) || 0;
+      const W = parseFloat(document.getElementById('qW').value) || 0;
+      const H = parseFloat(document.getElementById('qH').value) || 0;
+      const Op = parseFloat(document.getElementById('qOp').value) || 0;
+      const area = Math.max(0, 2 * (L + W) * H - Op);
+      const vol = area * 0.24;
+      const bricks = Math.ceil(vol * 440 * 1.05);
+      const cement = Math.ceil(vol * 1.4 * 1.05);
+      const gypsum = Math.ceil((area + L * W) * 0.02 * 16);
+      const sand = (vol * 0.25 * 1.05).toFixed(2);
+      document.getElementById('qBricks').innerText = bricks.toLocaleString() + ' طابوقة';
+      document.getElementById('qCement').innerText = cement + ' كيس';
+      document.getElementById('qGypsum').innerText = gypsum + ' كيس';
+      document.getElementById('qSand').innerText = sand + ' م³';
+    }
+    calcStructural();
+    calcArch();
+    renderPortals();
+  </script>
+</body>
+</html>
